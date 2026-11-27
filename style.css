@@ -127,223 +127,191 @@ ul li a:hover {
 
 
 
-#memoria {
-  --fundo: #e9edf9;
-  --tinta: #1c2147;
-  --verso: #3a3f9c;
-  --verso-claro: #5359c4;
-  --frente: #ffffff;
-  --destaque: #ffc83d;
-  --acerto: #2a9d73;
-  --erro: #e0584f;
-  --raio: 14px;
- 
+/* ============================================================
+   JOGO ESTILO PAC-MAN · style.css
+   Insira no <head> da sua página:
+     <link rel="stylesheet" href="style.css">
+   ============================================================ */
+
+/* ---------- Reset básico do jogo ---------- */
+* {
   box-sizing: border-box;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 24px 16px 32px;
-  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-  color: var(--tinta);
 }
- 
-#memoria *,
-#memoria *::before,
-#memoria *::after {
-  box-sizing: inherit;
-}
- 
+
+/* ---------- Estrutura da página ---------- */
 body {
   margin: 0;
-  background: #e9edf9;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  background: #0b0b1a;
+  color: #f0f0f5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
- 
-/* Topo */
-.memoria__topo {
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+  background: linear-gradient(90deg, #1a1a2e 0%, #16213e 100%);
+  padding: 18px 24px;
+  border-bottom: 3px solid #ffe600;
   text-align: center;
-  margin-bottom: 18px;
 }
- 
-.memoria__topo h1 {
-  margin: 0 0 6px;
-  font-size: clamp(1.7rem, 5vw, 2.3rem);
-  letter-spacing: -0.01em;
+
+.cabecalho h1 {
+  margin: 0 0 4px;
+  font-size: 1.8rem;
+  color: #ffe600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
- 
-.memoria__dica {
+
+.cabecalho p {
   margin: 0;
-  font-size: 0.98rem;
-  opacity: 0.8;
-}
- 
-/* Painel */
-.memoria__painel {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-  padding: 12px 14px;
-  background: var(--tinta);
-  color: #fff;
-  border-radius: var(--raio);
-}
- 
-.memoria__info {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
+  color: #a0a0c0;
   font-size: 0.95rem;
 }
- 
-.memoria__info strong {
-  color: var(--destaque);
-  font-variant-numeric: tabular-nums;
-}
- 
-.memoria__controles {
+
+/* ---------- Área central (onde o jogo entra) ---------- */
+.conteudo {
+  flex: 1;
   display: flex;
-  gap: 8px;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 12px;
 }
- 
-#memoria select,
-#memoria .botao {
-  font: inherit;
-  font-size: 0.92rem;
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 2px solid transparent;
-  cursor: pointer;
-}
- 
-#memoria select {
-  background: #fff;
-  color: var(--tinta);
-}
- 
-#memoria .botao {
-  background: var(--destaque);
-  color: var(--tinta);
-  font-weight: 700;
-}
- 
-#memoria .botao:hover {
-  filter: brightness(1.06);
-}
- 
-#memoria select:focus-visible,
-#memoria .botao:focus-visible,
-#memoria .carta:focus-visible {
-  outline: 3px solid var(--destaque);
-  outline-offset: 3px;
-}
- 
-/* Tabuleiro */
-.tabuleiro {
-  display: grid;
-  grid-template-columns: repeat(var(--colunas, 4), 1fr);
-  gap: clamp(8px, 2vw, 14px);
-}
- 
-/* Carta */
-.carta {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  padding: 0;
-  border: 0;
-  background: none;
-  perspective: 700px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
- 
-.carta__miolo {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transition: transform 0.45s ease;
-}
- 
-.carta.virada .carta__miolo,
-.carta.par .carta__miolo {
-  transform: rotateY(180deg);
-}
- 
-.carta__face {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  border-radius: var(--raio);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
- 
-/* Verso: losangos desenhados só com CSS */
-.carta__verso {
-  background:
-    linear-gradient(45deg, var(--verso-claro) 25%, transparent 25%) 0 0 / 22px 22px,
-    linear-gradient(-45deg, var(--verso-claro) 25%, transparent 25%) 0 0 / 22px 22px,
-    var(--verso);
-  border: 3px solid var(--tinta);
-  box-shadow: 0 4px 0 var(--tinta);
-}
- 
-.carta__frente {
-  transform: rotateY(180deg);
-  background: var(--frente);
-  border: 3px solid var(--tinta);
-  font-size: clamp(1.8rem, 9vw, 3rem);
-  line-height: 1;
-}
- 
-.carta.par .carta__frente {
-  background: #d9f3e8;
-  border-color: var(--acerto);
-}
- 
-.carta.erro .carta__frente {
-  border-color: var(--erro);
-  background: #fde6e4;
-}
- 
-.carta.par {
-  cursor: default;
-}
- 
-/* Mensagem de vitória */
-.memoria__mensagem {
-  margin: 20px 0 0;
-  padding: 14px 16px;
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  background: #1a1a2e;
+  padding: 14px 24px;
+  border-top: 3px solid #2121de;
   text-align: center;
-  font-weight: 700;
-  background: var(--destaque);
-  border: 3px solid var(--tinta);
-  border-radius: var(--raio);
+  color: #8888aa;
+  font-size: 0.85rem;
 }
- 
-.memoria__mensagem[hidden] {
+
+.rodape a {
+  color: #ffe600;
+  text-decoration: none;
+}
+
+/* ============================================================
+   ESTILOS DO JOGO (injetados por script.js)
+   ============================================================ */
+.jogo-pac-man {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+  background: #101024;
+  border: 2px solid #2121de;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 0 24px rgba(33, 33, 222, 0.35);
+}
+
+/* HUD acima do canvas */
+.pm-hud {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+}
+
+.pm-marca {
+  color: #ffe600;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.pm-dica {
+  color: #8888aa;
+  font-size: 0.75rem;
+}
+
+/* Canvas do jogo */
+.pm-canvas {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  background: #000;
+  border-radius: 6px;
+  image-rendering: pixelated;
+  touch-action: none;
+  outline: none;
+}
+
+.pm-canvas:focus {
+  box-shadow: 0 0 0 3px #ffe600;
+}
+
+/* Legenda abaixo do jogo */
+.pm-legenda {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: #a0a0c0;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ---------- Controles de toque (celular) ---------- */
+.pm-controles {
   display: none;
+  grid-template-areas:
+    ".    cima ."
+    "esq  baixo dir";
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(2, 56px);
+  gap: 8px;
+  margin-top: 4px;
 }
- 
-/* Acessibilidade */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+
+.pm-botao {
+  font-size: 1.2rem;
+  color: #ffe600;
+  background: #2121de;
+  border: 2px solid #3b3bff;
+  border-radius: 10px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
 }
- 
-@media (prefers-reduced-motion: reduce) {
-  .carta__miolo {
-    transition: none;
+
+.pm-botao:active {
+  background: #ffe600;
+  color: #101024;
+}
+
+.pm-cima    { grid-area: cima; }
+.pm-esq     { grid-area: esq; }
+.pm-baixo   { grid-area: baixo; }
+.pm-dir     { grid-area: dir; }
+
+/* Mostra os botões em telas pequenas / touch */
+@media (max-width: 640px), (pointer: coarse) {
+  .pm-controles {
+    display: grid;
+  }
+
+  .pm-dica {
+    display: none;
+  }
+
+  .jogo-pac-man {
+    padding: 10px;
+    border-radius: 8px;
   }
 }
- 
-@media (max-width: 420px) {
-  .memoria__painel {
-    justify-content: center;
+
+/* Ajuste para páginas com muito conteúdo */
+@media (max-height: 700px) {
+  .pm-canvas {
+    max-width: 460px;
   }
 }
